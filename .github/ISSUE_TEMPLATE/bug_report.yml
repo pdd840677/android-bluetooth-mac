@@ -1,0 +1,55 @@
+name: 读不到地址 / 界面异常
+description: 反馈车机或手机上蓝牙 MAC 读取失败、显示异常的情况
+title: "[反馈] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请尽量填全下面的信息，尤其是「六个通道的检测结果」，能直接定位是系统限制还是代码问题。
+  - type: input
+    id: device
+    attributes:
+      label: 设备型号
+      description: 车机写品牌型号，手机写品牌加型号
+      placeholder: 例如：某车机 1024×600 / Redmi Note 12
+    validations:
+      required: true
+  - type: input
+    id: android
+    attributes:
+      label: Android 版本
+      description: 应用详情区最后一行会显示，格式如 Android 8.1.0（API 27）
+      placeholder: 例如：Android 8.1.0（API 27）
+    validations:
+      required: true
+  - type: textarea
+    id: channels
+    attributes:
+      label: 六个通道的检测结果
+      description: 打开应用后，把右侧（竖屏为下方）详情区的文字整段复制过来
+      render: text
+      placeholder: |
+        ① 官方接口：02:00:00:00:00:00
+        ② 系统设置：无此字段
+        ③ 蓝牙服务：...
+        ④ 系统节点：无权限（需 root）
+        ⑤ 蓝牙网卡：未找到
+        ⑥ ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望结果与实际现象
+      description: 你希望读到什么，实际看到什么；如果界面错位、字号过大过小也在这里说明
+      placeholder: 例如：希望读到真实地址 AA:BB:CC:DD:EE:FF，实际显示「未读取到」
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 已确认
+      options:
+        - label: 我已升级到仓库中最新的 APK 再测
+        - label: 设备未 root（若已 root 请注明）
