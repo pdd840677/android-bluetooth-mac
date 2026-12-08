@@ -1,12 +1,17 @@
 # 蓝牙 MAC 读取器（车机版）
 
+[![Release](https://img.shields.io/github/v/release/pdd840677/android-bluetooth-mac?sort=semver)](https://github.com/pdd840677/android-bluetooth-mac/releases)
+[![License](https://img.shields.io/github/license/pdd840677/android-bluetooth-mac)](LICENSE)
+[![Android](https://img.shields.io/badge/Android-4.4%2B-brightgreen)](https://developer.android.com)
+[![APK](https://img.shields.io/badge/APK-29%20KB-blue)](蓝牙MAC.apk)
+
 一个极简的安卓应用：显示本机蓝牙适配器的 MAC 地址，专门针对**车机大屏**做了横屏双栏布局和常亮处理。
 
 - 包名：`com.mingyang.btmac2`
 - 版本：1.0（versionCode 1）
 - 兼容：Android 4.4 ~ 13+（minSdk 19 / targetSdk 33）
 - 体积：约 29 KB
-- 已签名 APK：[蓝牙MAC.apk](蓝牙MAC.apk)
+- 已签名 APK：[蓝牙MAC.apk](蓝牙MAC.apk)｜[Releases 页面](https://github.com/pdd840677/android-bluetooth-mac/releases)（推荐从 Release 下载，带版本记录）
 
 ## 为什么需要多通道读取
 

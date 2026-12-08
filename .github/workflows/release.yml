@@ -1,0 +1,44 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: '要发布为 Release 的标签（如 v1.0.0）'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 校验 APK 是否存在
+        run: |
+          ls -l 蓝牙MAC.apk
+          file 蓝牙MAC.apk
+
+      - name: 创建 Release 并上传 APK
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.inputs.tag || github.ref_name }}
+          name: 蓝牙 MAC 读取器 ${{ github.event.inputs.tag || github.ref_name }}
+          body: |
+            车机可直接安装的蓝牙 MAC 读取工具。
+
+            - 包名 `com.mingyang.btmac2`，支持 Android 4.4 ~ 13+
+            - v1 + v2 双签名，老系统不会「解析包出错」
+            - 六通道读取：官方 API / Settings.Secure / 蓝牙服务 AIDL / sysfs / 网卡 / Root
+            - 详见 [README](https://github.com/pdd840677/android-bluetooth-mac#readme) 与 [CHANGELOG](https://github.com/pdd840677/android-bluetooth-mac/blob/main/CHANGELOG.md)
+          files: 蓝牙MAC.apk
+          generate_release_notes: true
+          fail_on_unmatched_files: true
